@@ -36,6 +36,7 @@
 
   # Build and runtime dependencies, Linux
   acl ? null,
+  apparmor-parser ? null,
   attr ? null,
   audit ? null,
   ceph,
@@ -211,6 +212,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     perl
   ]
+  ++ lib.optional isLinux apparmor-parser
   ++ lib.optional (!isDarwin) rpcsvc-proto
   # NOTE: needed for rpcgen
   ++ lib.optional isDarwin darwin.developer_cmds;
@@ -305,6 +307,7 @@ stdenv.mkDerivation (finalAttrs: {
       (lib.mesonOption "qemu_datadir" (lib.optionalString isDarwin "${qemu}/share/qemu"))
 
       (lib.mesonEnable "apparmor" isLinux)
+      (lib.mesonEnable "apparmor_profiles" isLinux)
       (lib.mesonEnable "attr" isLinux)
       (lib.mesonEnable "audit" isLinux)
       (lib.mesonEnable "bash_completion" true)
